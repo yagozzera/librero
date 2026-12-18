@@ -1189,8 +1189,8 @@ let lastAsp=0;
 function fit(){
   const w=stage.clientWidth,h=stage.clientHeight;if(!w||!view)return;
   renderer.setSize(w,h,false);camera.aspect=w/h;
-  const t=Math.tan(camera.fov*Math.PI/360),d=Math.max(view.H/2/t,view.W/2/(t*camera.aspect))*1.02+DEPTH/2;
-  camera.position.set(0,view.cy+.1,d);controls.target.set(0,view.cy,0);
+  const t=Math.tan(camera.fov*Math.PI/360),d=Math.max(view.H/2/t,view.W/2/(t*camera.aspect))*1.2+DEPTH/2;
+  camera.position.set(0,view.cy+.2,d);controls.target.set(0,view.cy,0);
   controls.minDistance=Math.min(2.2,d*.3);controls.maxDistance=d*1.001;camera.updateProjectionMatrix();controls.update();
   home={target:controls.target.clone(),dist:d};
   sun.target.position.set(0,view.cy,0);const sc=sun.shadow.camera,e=Math.max(view.W,view.H)*.7;Object.assign(sc,{left:-e,right:e,top:e,bottom:-e,near:.5,far:40});sc.updateProjectionMatrix();
